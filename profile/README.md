@@ -6,6 +6,8 @@ I study how to turn human demonstrations into actions that work on physical robo
 
 **Bimanual garment manipulation · physical robot, 4 December 2026.** The fabric follows both jaws as their measured separation increases from 269 to 435 mm. The clip plays at 4× capture speed. [Play the clip](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/media/bimanual_spread_20261204_175332.mp4) · [Recording details](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/media/README.md#bimanual-spread-on-4-december-2026)
 
+[Comparative technical report (PDF)](https://github.com/physical-ai-robot-learning/.github/blob/main/report/report_en.pdf)
+
 ## Selected projects
 
 ### 1. Bimanual garment manipulation
@@ -21,3 +23,19 @@ How does an arm decide it is ready to close? On a 400-position simulated grid, t
 I coupled a PPO walking policy to a navigator with known target positions, then replayed 16 checkpoints outside the training wrapper to expose falls. In three seeded MuJoCo scenes the G1 stopped upright 0.39, 0.41 and 0.54 m from its target. [Repository](https://github.com/physical-ai-robot-learning/g1-target-walking) · [Technical report](https://github.com/physical-ai-robot-learning/g1-target-walking/blob/main/report/report_en.pdf)
 
 The wearable grippers in the first two projects use BrikHMP18's open HandUMI design. Each repository documents my adaptations, the public evidence and conditions for research access. [Upstream hardware](https://github.com/murobotics-ai/handumi-hw)
+## How the research developed
+
+### From wearable sensing to contact on hardware
+
+Both manipulation projects began with BrikHMP18's HandUMI design. I assembled the rigs, added inertial sensing and calibrated the path from a camera observation to the robot's tool center. For cube stacking, wrist-camera SLAM and per-episode inertial scaling recovered metric motion. When the T-shirt filled the wrist view at contact, I moved pose reconstruction to a fixed depth camera, anchored gripper points to markers and used inertial orientation across short gaps. Open-loop replay then isolated calibration and timing errors before learned policies were deployed. [Stacking pose estimates](https://github.com/physical-ai-robot-learning/egocentric-cube-stacking/blob/main/docs/results.md#dataset) · [Garment pipeline and replay](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/docs/pipeline.md)
+
+### What changed the interpretation of each result
+
+| Study | Comparison that mattered | Evidence |
+|---|---|---|
+| Garments | One DiT checkpoint predicted jaw closures more accurately while another had lower position error. FoldNet++ improved offline closure timing while positional error increased. The project retains separate records of physical contact. | [Checkpoint comparisons](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/docs/status_2026-12-06.md) |
+| Stacking | A stationary baseline beat the learned policy on overall joint error. During actual motion the learned policy did better. Early benefits from human initialization weakened as robot fine-tuning continued. | [Held-out predictions](https://github.com/physical-ai-robot-learning/egocentric-cube-stacking/blob/main/results/eval/300000.json) · [Transfer ablations](https://github.com/physical-ai-robot-learning/egocentric-cube-stacking/blob/main/docs/FINAL_CLAIMS.md) |
+| Grasping | A simulator distance threshold marked many approaches as close. The wrist-centering, apparent-area and height conditions available to the arm never jointly triggered the grasp in the seeded tests. A separate perception–IK controller lifted a cube in the operator's notes. | [Evaluation records](https://github.com/physical-ai-robot-learning/rebot-cube-grasping/tree/main/results/project2/reeval) |
+| Walking | Forward displacement can include a fall. Evaluating saved checkpoints outside the reset wrapper and checking gravity projection during turns exposed errors hidden by straight-line rollouts. | [CPU sweep](https://github.com/physical-ai-robot-learning/g1-target-walking/blob/main/results/walk_sweep_cpu/walk_sweep.json) · [Engineering log](https://github.com/physical-ai-robot-learning/g1-target-walking/blob/main/report/archive/report.md) |
+
+The project READMEs include the hardware, methods, intermediate designs, unsuccessful transfers, operating limits, attribution and original result records.
