@@ -1,12 +1,12 @@
 # Jeong Hwan Lee · Robot learning
 
-I study how to teach physical robots from demonstrations when the camera loses sight of contact. I instrumented two wearable grippers, built a metric reconstruction pipeline, and used two reBot arms to test where a human demonstration stops predicting what happens to the object. The garment study below follows one such failure from calibration through a filmed two-handed spread. [Lead paper and experiment records](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/tree/main/report)
+I study how to teach physical robots from demonstrations when the camera loses sight of contact. I instrumented two wearable grippers, built a metric reconstruction pipeline, and used two reBot arms to test where a human demonstration stops predicting what happens to the object. The garment study below follows one such failure from calibration through a filmed two-handed spread. [Read the garment paper (PDF)](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/report/report_en.pdf)
 
 [![Two reBot grippers holding a blue T-shirt and pulling its sides apart on a real table](https://raw.githubusercontent.com/physical-ai-robot-learning/egocentric-garment-manipulation/main/media/bimanual_spread_20261204_175332.gif)](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/media/bimanual_spread_20261204_175332.mp4)
 
 **Bimanual garment manipulation · physical robot, 4 December 2026.** The fabric follows both jaws as their measured separation increases from 269 to 435 mm. The clip plays at 4× capture speed. [Play the clip](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/media/bimanual_spread_20261204_175332.mp4) · [Recording details](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/media/README.md#bimanual-spread-on-4-december-2026)
 
-[Compare the two HandUMI pipelines](https://github.com/physical-ai-robot-learning/.github/blob/main/report/report_en.md#how-the-wearable-demonstrations-became-robot-actions) · [Read the comparative paper, *When Does a Predicted Robot Action Become Evidence of Task Performance?* (PDF)](https://github.com/physical-ai-robot-learning/.github/blob/main/report/report_en.pdf)
+[Reproduce the shirt-width measurement (141 to 251 px)](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/report/report_en.md#measuring-the-shirt-separately-from-the-jaws) · [Compare the two HandUMI pipelines](https://github.com/physical-ai-robot-learning/.github/blob/main/report/report_en.md#how-the-wearable-demonstrations-became-robot-actions) · [Read the comparative paper, *When Does a Predicted Robot Action Become Evidence of Task Performance?* (PDF)](https://github.com/physical-ai-robot-learning/.github/blob/main/report/report_en.pdf)
 
 ## Selected projects
 
@@ -43,4 +43,15 @@ Both manipulation projects began with BrikHMP18's HandUMI design. I assembled th
 | Grasping | A simulator distance threshold marked many approaches as close. The wrist-centering, apparent-area and height conditions available to the arm never jointly triggered the grasp in the seeded tests. A separate perception–IK controller lifted a cube in the operator's notes. | [Evaluation records](https://github.com/physical-ai-robot-learning/rebot-cube-grasping/tree/main/results/project2/reeval) |
 | Walking | Forward displacement can include a fall. Evaluating saved checkpoints outside the reset wrapper and checking gravity projection during turns exposed errors hidden by straight-line rollouts. | [CPU sweep](https://github.com/physical-ai-robot-learning/g1-target-walking/blob/main/results/walk_sweep_cpu/walk_sweep.json) · [Engineering log](https://github.com/physical-ai-robot-learning/g1-target-walking/blob/main/report/archive/report.md) |
 
-The project READMEs include the hardware, methods, intermediate designs, unsuccessful transfers, operating limits, attribution and original result records.
+## Reproduce the comparisons
+
+The four project analyses below use the published clip or result files. The readers can inspect the observations underlying each number.
+
+| Study | Reproducible result | Public analysis |
+|---|---|---|
+| Garment | Projected shirt width increased by 110 pixels in the selected spread at three color thresholds. | [Measure each video frame](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/report/measure_spread.py) |
+| Stacking | The learned predictor beat holding still on moving arms, but lost over all samples, at all 30 saved checkpoints. | [Compare both populations](https://github.com/physical-ai-robot-learning/egocentric-cube-stacking/blob/main/report/reproduce_tables.py) |
+| reBot | At all 20 fixed x coordinates the low-y band had more geometric reaches than the high-y band. | [Recount the 400 placements](https://github.com/physical-ai-robot-learning/rebot-cube-grasping/blob/main/report/reproduce_tables.py) |
+| G1 | Fourteen checkpoints passed the speed threshold. Twelve also passed the upright-height threshold. | [Reclassify the raw replays](https://github.com/physical-ai-robot-learning/g1-target-walking/blob/main/report/reproduce_tables.py) |
+
+The project READMEs link to the full experiment histories and implementation access conditions.
