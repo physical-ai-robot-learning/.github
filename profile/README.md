@@ -6,7 +6,7 @@ I study how to turn human demonstrations into actions that work on physical robo
 
 **Bimanual garment manipulation · physical robot, 4 December 2026.** The fabric follows both jaws as their measured separation increases from 269 to 435 mm. The clip plays at 4× capture speed. [Play the clip](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/media/bimanual_spread_20261204_175332.mp4) · [Recording details](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/media/README.md#bimanual-spread-on-4-december-2026)
 
-[Comparative technical report (PDF)](https://github.com/physical-ai-robot-learning/.github/blob/main/report/report_en.pdf)
+[Read the comparative paper, *When Does a Predicted Robot Action Become Evidence of Task Performance?* (PDF)](https://github.com/physical-ai-robot-learning/.github/blob/main/report/report_en.pdf)
 
 ## Selected projects
 
