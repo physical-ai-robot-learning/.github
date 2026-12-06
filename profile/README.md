@@ -6,13 +6,13 @@ I study how to teach physical robots from demonstrations when the camera loses s
 
 **Bimanual garment manipulation · physical robot, 4 December 2026.** The fabric follows both jaws as their measured separation increases from 269 to 435 mm. The clip plays at 4× capture speed. [Play the clip](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/media/bimanual_spread_20261204_175332.mp4) · [Recording details](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/media/README.md#bimanual-spread-on-4-december-2026)
 
-[Read the comparative paper, *When Does a Predicted Robot Action Become Evidence of Task Performance?* (PDF)](https://github.com/physical-ai-robot-learning/.github/blob/main/report/report_en.pdf)
+[Compare the two HandUMI pipelines](https://github.com/physical-ai-robot-learning/.github/blob/main/report/report_en.md#how-the-wearable-demonstrations-became-robot-actions) · [Read the comparative paper, *When Does a Predicted Robot Action Become Evidence of Task Performance?* (PDF)](https://github.com/physical-ai-robot-learning/.github/blob/main/report/report_en.pdf)
 
 ## Selected projects
 
 ### 1. Measuring bimanual garment contact
 
-I tested whether a fixed depth camera could recover a fingertip when wrist images filled with cloth. Withheld markers supplied a reference position: median error fell from about 42 mm to 16–19 mm. I measured jaw and arm delays separately, then compared held-out closure timing with filmed execution. The public clip is one selected physical interval from a census of 215 transmitted runs. [Paper](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/report/report_en.pdf) · [Experiment record](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/docs/results.md) · [Repository](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation)
+I recovered the HandUMI jaw-tip path when cloth filled the wrist view. CoTracker3 tracked gripper points in a fixed RGB-D view. Depth placed them in 3-D, visible AprilTags anchored the path, and wrist IMU acceleration bridged tracking gaps. Withheld markers supplied a reference position: median error fell from about 42 mm to 16–19 mm. I measured jaw and arm delays separately, then compared held-out closure timing with filmed execution. The public clip is one selected physical interval from a census of 215 transmitted runs. [Paper](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/report/report_en.pdf) · [Experiment record](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/docs/results.md) · [Repository](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation)
 
 ### 2. Transferring cube-stacking demonstrations
 
