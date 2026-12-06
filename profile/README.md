@@ -1,6 +1,6 @@
 # Jeong Hwan Lee · Robot learning
 
-I study how to turn human demonstrations into actions that work on physical robots. My current project starts with a person wearing two instrumented grippers and ends with two reBot arms trying to grasp the same piece of cloth. I use the camera recordings, robot telemetry and held-out demonstrations to trace where a policy's prediction diverges from the physical motion.
+I study how to teach physical robots from demonstrations when the camera loses sight of contact. I instrumented two wearable grippers, built a metric reconstruction pipeline, and used two reBot arms to test where a human demonstration stops predicting what happens to the object. The garment study below follows one such failure from calibration through a filmed two-handed spread. [Lead paper and experiment records](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/tree/main/report)
 
 [![Two reBot grippers holding a blue T-shirt and pulling its sides apart on a real table](https://raw.githubusercontent.com/physical-ai-robot-learning/egocentric-garment-manipulation/main/media/bimanual_spread_20261204_175332.gif)](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/media/bimanual_spread_20261204_175332.mp4)
 
@@ -10,19 +10,24 @@ I study how to turn human demonstrations into actions that work on physical robo
 
 ## Selected projects
 
-### 1. Bimanual garment manipulation
-When does a two-arm robot need to close its jaws to keep hold of a shirt? I reconstructed human jaw-tip trajectories, trained visuomotor policies and compared predicted contact timing with filmed deployments. The project includes 215 physical DiT runs with transmitted commands and a separate held-out study of jaw timing and lift motion. [Repository](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation) · [Technical report](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/report/report_en.pdf)
+### 1. Measuring bimanual garment contact
 
-### 2. Human-to-robot cube stacking
-Which parts of a two-handed task transfer across different wrists and cameras? I collected 349 wearable demonstrations and tested how much a stationary baseline explains. On held-out demonstrations, median 30-step fingertip error was 5.7 mm overall and 39.9 mm during motion. Full stacks after robot fine-tuning were observed by the operator. [Repository](https://github.com/physical-ai-robot-learning/egocentric-cube-stacking) · [Technical report](https://github.com/physical-ai-robot-learning/egocentric-cube-stacking/blob/main/report/report_en.pdf)
+I tested whether a fixed depth camera could recover a fingertip when wrist images filled with cloth. Withheld markers supplied a reference position: median error fell from about 42 mm to 16–19 mm. I measured jaw and arm delays separately, then compared held-out closure timing with filmed execution. The public clip is one selected physical interval from a census of 215 transmitted runs. [Paper](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/report/report_en.pdf) · [Experiment record](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/docs/results.md) · [Repository](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation)
 
-### 3. Sensor-based cube grasping
-How does an arm decide it is ready to close? On a 400-position simulated grid, the jaws came within 7 cm of the cube in 292 cases, but the grasp trigger available to the physical arm never fired. I used this discrepancy to locate where a staged grasping policy failed. [Repository](https://github.com/physical-ai-robot-learning/rebot-cube-grasping) · [Technical report](https://github.com/physical-ai-robot-learning/rebot-cube-grasping/blob/main/report/report_en.pdf)
+### 2. Transferring cube-stacking demonstrations
 
-### 4. Humanoid target walking
-I coupled a PPO walking policy to a navigator with known target positions, then replayed 16 checkpoints outside the training wrapper to expose falls. In three seeded MuJoCo scenes the G1 stopped upright 0.39, 0.41 and 0.54 m from its target. [Repository](https://github.com/physical-ai-robot-learning/g1-target-walking) · [Technical report](https://github.com/physical-ai-robot-learning/g1-target-walking/blob/main/report/report_en.pdf)
+I calibrated retargeting on 30 robot episodes and checked the recovered postures against 120 others. The same human recordings then supplied 689 usable segments instead of 449. A stationary baseline was stronger over all arm samples, but the learned policy was stronger on moving arms. [Paper](https://github.com/physical-ai-robot-learning/egocentric-cube-stacking/blob/main/report/report_en.pdf) · [Experiment record](https://github.com/physical-ai-robot-learning/egocentric-cube-stacking/blob/main/results/retarget_v2/compare_R30_heldout.json) · [Repository](https://github.com/physical-ai-robot-learning/egocentric-cube-stacking)
+
+### 3. Finding the blocked stage of a cube grasp
+
+I trained the two stages of the simulated controller and tested whether its observable rule would authorize closure. Even after I disabled early stopping on proximity, 84 of 86 runs entered approach and none triggered grasp. On hardware I observed a lift with a separate calibrated perception–IK controller. [Paper](https://github.com/physical-ai-robot-learning/rebot-cube-grasping/blob/main/report/report_en.pdf) · [Experiment record](https://github.com/physical-ai-robot-learning/rebot-cube-grasping/blob/main/results/project2/reeval/staged_e2e/summary.json) · [Repository](https://github.com/physical-ai-robot-learning/rebot-cube-grasping)
+
+### 4. Evaluating a humanoid during turns and falls
+
+I connected a learned G1 gait to a navigator and replayed 16 checkpoints without automatic reset. A fallen policy moved faster than the first upright walker. After matching the deployment observations to training, the final policy reached three known target locations upright in simulation. [Paper](https://github.com/physical-ai-robot-learning/g1-target-walking/blob/main/report/report_en.pdf) · [Experiment record](https://github.com/physical-ai-robot-learning/g1-target-walking/blob/main/results/walk_sweep_cpu/walk_sweep.json) · [Repository](https://github.com/physical-ai-robot-learning/g1-target-walking)
 
 The wearable grippers in the first two projects use BrikHMP18's open HandUMI design. Each repository documents my adaptations, the public evidence and conditions for research access. [Upstream hardware](https://github.com/murobotics-ai/handumi-hw)
+
 ## How the research developed
 
 ### From wearable sensing to contact on hardware
