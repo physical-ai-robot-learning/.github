@@ -1,6 +1,6 @@
 # When Does a Predicted Robot Action Become Evidence of Task Performance?
 
-Jeong Hwan Lee · 6 December 2026
+Jeong Hwan Lee · 7 December 2026
 
 [Download the English paper (PDF)](report_en.pdf) · [Read online](report_en.md) · [LaTeX source](report_en.tex)
 

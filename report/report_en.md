@@ -1,6 +1,6 @@
 # When Does a Predicted Robot Action Become Evidence of Task Performance?
 
-Jeong Hwan Lee · Technical report · 6 December 2026
+Jeong Hwan Lee · Technical report · 7 December 2026
 
 ## Abstract
 
@@ -94,7 +94,7 @@ The mechanisms differ. In stacking the comparator changes rank when the evaluate
 
 Open-loop garment replay permits a three-way comparison between the desired path, forward kinematics of joint commands and forward kinematics of measured joints. Across repeated two-arm executions, agreement was about 1 mm even though left-arm position RMSE against the robotized reference was approximately 29–30 mm. Stable reproduction of a biased path is precisely what permits diagnosis. Moving the shirt before replay caused closures on the table. Another replay caught an edge. Those outcomes give direct evidence that the alignment of object state and planned contact affects this apparatus. [11]
 
-The public December garment interval joins a video to commanded-run telemetry. A T-shirt visibly follows both grippers as their separation grows from 269 to 435 mm. The source is one of 85 deployments on 4 December, included in a five-date census of 215 deployments with transmitted commands. The clip was selected for a clear example of spreading. A later audit screened the full archive using measured joint data. A 100 mm separation gain lasting one second was kinematically possible in 125 runs, absent in the sampled interval in 82, and unassessable in eight single-frame recordings. A retrospective review of candidate intervals confirmed bilateral acquisition and a 100 mm spread held for at least one second in nine distinct runs. Negative and ambiguous windows often left later attempts unobserved. For R211, the complete source shows both contacts followed by at least 108.68 mm of additional separation for 4.665 s. Stops, starts and checkpoint selection varied. [18] [1, 2]
+The public December garment interval joins a video to commanded-run telemetry. A T-shirt visibly follows both grippers as their separation grows from 269 to 435 mm. The source is one of 85 deployments on 4 December, included in a five-date census of 215 deployments with transmitted commands. The clip was selected for a clear example of spreading. A later audit screened the full archive using measured joint data. A 100 mm separation gain lasting one second was kinematically possible in 125 runs, absent in the sampled interval in 82, and unassessable in eight single-frame recordings. A retrospective review of candidate intervals confirmed bilateral acquisition and a 100 mm spread held for at least one second in nine distinct runs. Two DiT step labels each had two separate recordings with the event. At step 038055, both holds (8.415 and 3.381 s) had a maximum fixed-camera gap below one second. The four recordings at these two steps were collected on the same day. Initial layouts were not indexed, and later attempts often remained unobserved. For R211, the complete source shows both contacts followed by at least 108.68 mm of additional separation for 4.665 s. Stops, starts and checkpoint selection varied. [18] [1, 2]
 
 **Table III. Physical observations and outcome definitions.** Physical evidence and the unanswered denominator in each manipulation project. [1, 12, 14, 22]
 
