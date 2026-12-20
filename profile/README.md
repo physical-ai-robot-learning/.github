@@ -20,9 +20,9 @@ I replayed four human demonstrations in which the right hand supported a shirt. 
 | Did the estimated task phase change? | The mean probability assigned to the two-hand phase increased from **56.1% to 62.4%**. |
 | Did the other jaw close at a different time? | **0 of 20** paired forecasts changed the left jaw’s first closure, including nine pairs in which it never closed. With the hands reversed, timing changed in **3 of 20** pairs. |
 | Could the data conceal this difference? | Of 222 candidates from 48 validation demonstrations, 89 left-hold and only 4 right-hold windows met the 32-step criteria. I report each direction separately. |
-| Could I recover more training examples? | From a separate set of 49 regrasp candidates, I recovered 17 full and 12 partial trajectories. Masking unusable steps retained **803 training targets** across both groups, up from 544 with full windows alone. |
+| Could I recover more training examples? | From a separate set of 49 regrasp candidates, I recovered 17 full and 12 partial trajectories. Masking unusable steps retained **803 training targets** in this subset, up from 544 with full windows alone. |
 
-The paired forecasts reuse the same scenes. Whether the extra training targets improve physical recovery is still open. [Check the command scores](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/report/evidence/contact/audit.py) · [Inspect the trajectory lengths](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/report/evidence/contact/README.md#4-recovering-examples-for-the-underrepresented-direction) · [Garment report (PDF)](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/report/report_en.pdf)
+The paired forecasts reuse the same scenes. The 29 recovered windows above are part of [55 additional training windows](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/report/evidence/contact/README.md#6-equal-count-comparisons-before-retraining). Whether the extra training targets improve physical recovery is still open. [Check the command scores](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/report/evidence/contact/audit.py) · [Inspect the trajectory lengths](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/report/evidence/contact/README.md#4-recovering-examples-for-the-underrepresented-direction) · [Garment report (PDF)](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/report/report_en.pdf)
 
 ## Evidence from the robot
 
@@ -31,6 +31,10 @@ I screened **215 physical deployments** and reviewed selected intervals from all
 At DiT step 038055, two recorded holds lasted **8.415 s and 3.381 s**. The first followed a reacquisition. In the second, the right jaw released just after the measured interval. The recording behind the clip above shows a 4.665 s hold. The archive lacks labels for unseen starting layouts, and some attempts remain indeterminate. I use these records to show recurrence and leave the success rate on new layouts open.
 
 [Review the 215 runs](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/report/evidence/README.md#physical-runs) · [Reproduce the video measurement](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/report/measure_spread.py) · [Compare checkpoints](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/docs/status_2026-12-06.md) · [Replay experiments](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/docs/results.md)
+
+**How much of the spread can the cameras resolve?** With a minimum three-second hold and no more than a second between fixed-camera exposures, three of the nine intervals remain. Two come from the same checkpoint. [Compare duration and camera coverage](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/report/evidence/retention.svg) · [Recompute the counts](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/report/evidence/retention.py)
+
+**Research question.** Should the free wrist move for a better view before the next grasp? I designed a matched comparison of acting now, reducing scene uncertainty and choosing the view most likely to preserve both contacts. The physical experiment is pending. [Read the proposed test](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/report/evidence/view_choice.md)
 
 ## From two wearable grippers to two robot arms
 
@@ -43,6 +47,14 @@ On identical withheld marker frames, position error fell from 102.49 to 15.89 mm
 [Compare the two pipelines](https://github.com/physical-ai-robot-learning/.github/blob/main/report/report_en.md#how-the-wearable-demonstrations-became-robot-actions) · [Garment reconstruction](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/docs/pipeline.md) · [Stacking pose estimates](https://github.com/physical-ai-robot-learning/egocentric-cube-stacking/blob/main/docs/results.md#dataset) · [Hidden-marker measurements](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/report/evidence/README.md#hidden-marker-reconstruction)
 
 ## Three related experiments
+
+**Additional checks on the released records · 20 December 2026**
+
+| Study | What the additional comparison showed | Reproduce |
+|---|---|---|
+| Cube stacking | X-VLA reduced error on 136 of 187 moving arm samples. Both arms crossed the motion threshold together at only 3 of 399 prediction times. | [Pair arm errors](https://github.com/physical-ai-robot-learning/egocentric-cube-stacking/blob/main/report/paired_arm_errors.py) |
+| Cube grasping | On 68 placements that met the distance test on every benchmark visit, all 68 extended episodes entered approach and none triggered closure. | [Match placements](https://github.com/physical-ai-robot-learning/rebot-cube-grasping/blob/main/report/match_placements.py) |
+| G1 walking | Every lower speed cutoff disagreed with at least two of the 16 stored fall or walk labels. | [Enumerate cutoffs](https://github.com/physical-ai-robot-learning/g1-target-walking/blob/main/report/speed_cutoffs.py) |
 
 ### [Transferring cube-stacking demonstrations](https://github.com/physical-ai-robot-learning/egocentric-cube-stacking)
 
