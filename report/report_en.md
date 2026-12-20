@@ -1,10 +1,10 @@
 # When Does a Predicted Robot Action Become Evidence of Task Performance?
 
-Jeong Hwan Lee · Technical report · 7 December 2026
+Jeong Hwan Lee · Technical report · 20 December 2026
 
 ## Abstract
 
-How much of a physical task can be inferred from an accurate predicted action? I examine four robot-learning systems I developed: wearable-to-robot garment manipulation and cube stacking, staged grasping on a single arm, and target-directed humanoid walking. Each case pairs an intermediate measurement with a second observation that can contradict it. A human-to-robot replay can agree within roughly 1 mm across repetitions yet close on the table after the shirt moves. A stationary stacking forecast outranks a learned model on all arms and loses on moving arms. A simulated arm reaches privileged proximity in 292 of 400 placements without activating closure. An early G1 policy moves faster during a fall than the first upright walker. I trace these disagreements to the choice of reference, evaluated population, available sensor signal or reset rule. Auditing 215 archived garment runs identified nine with visible bilateral acquisition and a verified retained spread; later attempts were not exhaustively labeled.
+How much of a physical task can be inferred from an accurate predicted action? I examine four robot-learning systems I developed: wearable-to-robot garment manipulation and cube stacking, staged grasping on a single arm, and target-directed humanoid walking. Each case pairs an intermediate measurement with a second observation that can contradict it. A human-to-robot replay can agree within roughly 1 mm across repetitions yet close on the table after the shirt moves. A stationary stacking forecast outranks a learned model on all arms and loses on moving arms. A simulated arm reaches privileged proximity in 292 of 400 placements without activating closure. An early G1 policy moves faster during a fall than the first upright walker. I trace these disagreements to the choice of reference, evaluated population, available sensor signal or reset rule. Auditing 215 archived garment runs identified nine with visible bilateral acquisition and a verified retained spread. A paired offline intervention then changed estimated task phase without changing the reaching jaw's first closure in any of 20 right-hold comparisons.
 
 **Keywords.** Embodied learning · cross-embodiment imitation · contact · evaluation methodology
 
@@ -57,7 +57,7 @@ On the single arm I trained detector-based stages and changed the termination ru
 
 | Study | Existing component | Project-specific contribution |
 | --- | --- | --- |
-| Garment | HandUMI, visuomotor policy backbones | Fixed-view label reconstruction, arm/jaw timing, paired physical replay |
+| Garment | HandUMI, visuomotor policy backbones | Fixed-view reconstruction, timing, replay and contact intervention |
 | Stacking | HandUMI, MASt3R-SLAM, X-VLA | Synchronized metric capture, robot retargeting and matched transfer controls |
 | Grasping | Isaac Lab and distributional actor–critic | Staged detection controller and paired geometric/sensor criteria |
 | Walking | MuJoCo Playground G1 joystick and PPO | Navigator, observation reconstruction and raw checkpoint replays |
@@ -100,13 +100,37 @@ The public December garment interval joins a video to commanded-run telemetry. A
 
 | System | Positive physical observation | What would define a repeatable endpoint? |
 | --- | --- | --- |
-| Garment DiT | Fabric retained while jaws separate in a selected clip | All starts, releases and post-release cloth configurations |
+| Garment DiT | Nine verified acquisitions and retained spreads in the hardware archive | New layouts, release and post-release cloth configuration |
 | Stacking policy | Operator observed completed three-cube stacks | Labeled attempts by checkpoint, order and initial layout |
 | Single-arm perception–IK | Operator observed a cube lift | Timed closure, clearance and retained hold for each start |
 
 The stacking archive associates 49,431 control cycles with 71 checkpoints (Table III). A cycle cannot be equated with an attempt. The single-arm lookup also distinguishes the observed physical lift under a perception–IK state machine from a learned staged pair measured in simulation. These distinctions preserve affirmative evidence of physical capability without turning a visual or operator observation into a counted comparison. [14, 12, 22]
 
 The released garment clip permits one direct check on the object itself. Counting blue-dominant pixels in each fixed-camera frame, the horizontal distance between their 5th and 95th percentiles grew from 141 to 251 pixels. The sign and the 110-pixel endpoint change were the same at three color cutoffs. This can be recomputed without a robot, model weights or private telemetry. It establishes projected widening during this selected bimanual spread, while acquisition and release lie outside the clip. Compare this with the cube predictor, whose ranking against holding still reversed between all arms and moving arms at every one of 30 saved checkpoints. In both studies the result depends on naming the observable and its sampling unit: an image-space change in one run, or a score on a motion-conditioned set. [23, 1, 24]
+
+## Does the policy act on an estimate of contact?
+
+An estimate of contact is useful to the robot only insofar as the policy can use it. To test that link, I intervened on the estimated probability that the supporting jaw held cloth. For each hand I used four recorded human demonstrations and five diffusion seeds per scene. At Joint11 epoch 6 I held the images, joint state, jaw observations, other hand's estimate and initial noise fixed within each pair. I set the supporting hand's estimate to 0.01 and 0.99 in separate forecasts and retained an unmodified run as a reference. Each prediction lasted 32 steps at 20 Hz.
+
+With the right hand supporting the shirt, the mean probability assigned to the two-hand phase rose from 56.1% to 62.4%. Its unmodified value was 60.2%. The reaching hand's predicted path changed by a mean of 2.42 mm. Yet the first closure of the left jaw stayed the same in all 20 pairs, including nine in which the jaw never closed. When the hands exchanged roles, the first closure changed in three pairs. The total number of forecasts satisfying the joint timing criterion remained unchanged for each direction (Table IV).
+
+**Table IV. Effect of changing the supporting hand's contact estimate.** Four scenes per direction, five paired samples per scene. The holding jaw must stay closed, and the reaching jaw must close within four steps of the demonstrated closure and remain closed. A normalized opening of 0.30 or less counts as closed. Measurements concern predictions on recorded inputs.
+
+| Measurement | Right holds | Left holds |
+|---|---:|---:|
+| First closure changed | 0/20 | 3/20 |
+| Mean displacement of reaching tip | 2.42 mm | 5.40 mm |
+| Timing passes at 0.01 | 1/20 | 15/20 |
+| Timing passes without intervention | 1/20 | 15/20 |
+| Timing passes at 0.99 | 1/20 | 15/20 |
+
+This probe and the stationary baseline in stacking reveal two different aggregation problems. A model can change the timing on individual examples without changing a total. A change in which examples receive weight can also reverse a checkpoint comparison. I examined the second issue by reviewing 222 candidate transitions across 48 held-out wearable demonstrations. After excluding empty or uncertain supporting grasps, short windows and invalid trajectories, 89 left-hold and four right-hold windows remained. Equal weighting of the two directional rates gives one right-hold example the same influence as 22.25 left-hold examples.
+
+At Joint13 epoch 6, the fixed-seed forecast passed in 61 of 89 left-hold cases and none of the four right-hold cases. Pooling those windows gives 65.6%. Averaging the two directional rates gives 34.3%. The two numbers answer different questions. The pooled rate describes the observed mix of windows. The second asks how often the command criterion would be met under equal weighting of the observed directions. Both estimates depend on the four right-hold examples. Repeating diffusion sampling leaves that constraint intact.
+
+I also examined whether the construction of training targets excluded useful motion. In a separate set of 49 right-hold regrasp candidates from an earlier collection, I solved bimanual inverse kinematics in both temporal directions. I retained a continuous segment from a single traversal for each usable example. Seventeen full windows yielded 544 action targets. Twelve partial windows provided 259 more after masking the remaining steps. Twenty windows had no usable paired action trajectory. These 803 targets count training time steps. [31] A hardware comparison on reserved layouts would be needed to learn whether this coverage improves regrasping.
+
+The contact intervention leaves the images available to the model and changes a single internal signal. A camera motion can change the visibility of an edge, the estimated approach pose and the disturbance to the object together. A follow-up test would randomize a new wrist view before the second approach, retain the same time budget and score both the change in command and the subsequent retention of cloth.
 
 ## Decisions made with privileged or incomplete information
 
@@ -134,7 +158,7 @@ The human-pretrained stacking model illustrates how a legitimate advantage can b
 
 The garment adaptation study presents a different trade-off. On a panel of twenty demonstrations selected for positive sustained bilateral lift motion, predicted agreement rises from four to thirteen between epochs 8 and 11. Between epochs 8 and 10, right-jaw mean delay falls from 635 to 237 ms, while both fingertip errors increase. Selection on positive examples removes the negative cases needed to estimate false lifts. A predicted closed jaw and rising fingertips supply no direct measurement that cloth remained between those jaws. Video and the positive-motion panel therefore measure different parts of the contact hypothesis. [2, 1]
 
-**Table IV. Proposed controlled comparisons.** Proposed matched tests with outcomes that could contradict the motivating explanation. None of the comparisons in this table is reported as completed.
+**Table V. Proposed controlled comparisons.** Proposed matched tests with outcomes that could contradict the motivating explanation. None of the comparisons in this table is reported as completed.
 
 | Hypothesis | Matched intervention | Outcome that would weaken it |
 | --- | --- | --- |
@@ -143,7 +167,7 @@ The garment adaptation study presents a different trade-off. On a panel of twent
 | Approach is blocked by one sensor gate | Rescore stored residuals, then vary that gate alone | No recovered eligible grasps in the affected region |
 | Turning exposes an observation error | Replay common poses at multiple headings | Normalized inputs agree across controlled rotations |
 
-A common comparison unit is essential within each row (Table IV). Between rows it would be misleading to combine a training-loss ratio, a grid reach percentage and a three-scene endpoint count. Their value as a set lies in how different interventions resolve distinct ambiguities, including the possibility of finding that the favored explanation is wrong.
+A common comparison unit is essential within each row (Table V). Between rows it would be misleading to combine a training-loss ratio, a grid reach percentage and a three-scene endpoint count. Their value as a set lies in how different interventions resolve distinct ambiguities, including the possibility of finding that the favored explanation is wrong.
 
 ### A prospective test that distinguishes failure before and after closure
 
@@ -224,3 +248,5 @@ This comparative article uses the four project archives in the Physical AI Robot
 29. [J. H. Lee, “Garment deployment and timing adjustments, 12 November,” project record, 2026.](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/docs/status_2026-11-12.md)
 
 30. [J. H. Lee, “Matched training windows on 30 robot episodes,” project record, 2026.](https://github.com/physical-ai-robot-learning/egocentric-cube-stacking/blob/main/results/v4/r30_ablation_summary.json)
+
+31. [J. H. Lee, “Contact intervention, directional scores and regrasp trajectory coverage,” 20 December 2026.](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/report/evidence/contact/README.md)
