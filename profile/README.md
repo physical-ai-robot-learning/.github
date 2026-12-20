@@ -8,6 +8,8 @@ I study how to teach physical robots from demonstrations when the camera loses s
 
 [Reproduce the shirt-width measurement (141 to 251 px)](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/report/report_en.md#measuring-the-shirt-separately-from-the-jaws) · [Compare the two HandUMI pipelines](https://github.com/physical-ai-robot-learning/.github/blob/main/report/report_en.md#how-the-wearable-demonstrations-became-robot-actions) · [Read the comparative paper, *When Does a Predicted Robot Action Become Evidence of Task Performance?* (PDF)](https://github.com/physical-ai-robot-learning/.github/blob/main/report/report_en.pdf)
 
+**When does perception change a grasp?** I replayed four demonstrations in which the right hand held the shirt. With the observations and diffusion noise fixed, I changed the model's estimate of right-hand contact from 1% to 99%. Its estimate of the task phase shifted, yet the left jaw's first closure stayed the same in all 20 paired predictions across five seeds. Reversing the hands changed the timing in three of 20 pairs. This led me to test the two roles separately. [Read the offline experiment and check the counts](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/report/evidence/contact/README.md)
+
 ## Selected projects
 
 ### 1. Measuring bimanual garment contact
