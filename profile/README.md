@@ -1,8 +1,26 @@
 # Jeong Hwan Lee · Robot learning and manipulation
 
-I study how robots learn to handle clothing from human demonstrations. I adapted wearable grippers, reconstructed the motion of each jaw and deployed the learned policies on a pair of reBot arms.
+I study how a robot chooses its next action when the first contact changes the scene. On a pair of reBot arms, I have explored two approaches to garment manipulation. In one, a vision-language model selects targets and geometry turns them into motion. In the other, a policy learns motion from wearable-gripper demonstrations.
 
-[Garment manipulation](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation) · [Cube stacking](https://github.com/physical-ai-robot-learning/egocentric-cube-stacking) · [Cube grasping](https://github.com/physical-ai-robot-learning/rebot-cube-grasping) · [Humanoid walking](https://github.com/physical-ai-robot-learning/g1-target-walking) · [Comparative report (PDF)](https://github.com/physical-ai-robot-learning/.github/blob/main/report/report_en.pdf)
+[VLM-guided unfolding](https://github.com/physical-ai-robot-learning/vlm-garment-unfolding-without-action-experts) · [Learning from demonstrations](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation) · [Cube stacking](https://github.com/physical-ai-robot-learning/egocentric-cube-stacking) · [Cube grasping](https://github.com/physical-ai-robot-learning/rebot-cube-grasping) · [Humanoid walking](https://github.com/physical-ai-robot-learning/g1-target-walking) · [Comparative report (PDF)](https://github.com/physical-ai-robot-learning/.github/blob/main/report/report_en.pdf)
+
+## Can a VLM guide both hands without a learned action expert?
+
+**[VLM-Guided Bimanual Garment Unfolding Without a Learned Action Expert](https://github.com/physical-ai-robot-learning/vlm-garment-unfolding-without-action-experts)** · 20 December 2026
+
+I asked Qwen to choose where to grasp a shirt and which hand should go first. It chose points 2 and 4, with the right hand first. After the cloth moved, the controller automatically asked Qwen to select a new left-hand target in a fresh view. A geometric planner used depth, grasp checks and inverse kinematics to generate the motion without a learned action policy.
+
+| Qwen selects two points | After the right hand lifts | Physical sequence at 8× |
+|---|---|---|
+| [![Five numbered grasp candidates](https://raw.githubusercontent.com/physical-ai-robot-learning/vlm-garment-unfolding-without-action-experts/main/media/candidates.jpg)](https://github.com/physical-ai-robot-learning/vlm-garment-unfolding-without-action-experts/blob/main/media/candidates.jpg) | [![The left hand needs a new target after the shirt moves](https://raw.githubusercontent.com/physical-ai-robot-learning/vlm-garment-unfolding-without-action-experts/main/media/relocalize.jpg)](https://github.com/physical-ai-robot-learning/vlm-garment-unfolding-without-action-experts/blob/main/media/relocalize.jpg) | [![Two arms spread a shirt and put it down](https://raw.githubusercontent.com/physical-ai-robot-learning/vlm-garment-unfolding-without-action-experts/main/media/spread.gif)](https://github.com/physical-ai-robot-learning/vlm-garment-unfolding-without-action-experts/blob/main/media/spread.mp4) |
+
+Across **65 physical runs**, 16 contained both grasp approvals, a lift, outward and return motion markers and a release request in the same round. In [one recorded attempt](https://github.com/physical-ai-robot-learning/vlm-garment-unfolding-without-action-experts/blob/main/media/loss.mp4), the left gripper appeared empty by the end of the lift. The sequence of events alone cannot establish continued contact or a fully unfolded shirt.
+
+**A question for greenhouse robotics.** If a leaf moves, can a VLM still find the same fruit? I propose testing whether persistent plant-part IDs in an editable 3D scene help an operator correct or veto the next target. The physical results here are from clothing.
+
+[Watch the robot](https://github.com/physical-ai-robot-learning/vlm-garment-unfolding-without-action-experts/blob/main/media/spread.mp4) · [Technical report (PDF)](https://github.com/physical-ai-robot-learning/vlm-garment-unfolding-without-action-experts/blob/main/docs/technical-report.pdf) · [LaTeX source](https://github.com/physical-ai-robot-learning/vlm-garment-unfolding-without-action-experts/blob/main/docs/technical-report.tex) · [Review the decisions](https://github.com/physical-ai-robot-learning/vlm-garment-unfolding-without-action-experts#replay-the-decisions) · [Audit the 65 runs](https://github.com/physical-ai-robot-learning/vlm-garment-unfolding-without-action-experts/blob/main/data/events.csv)
+
+## Learning garment manipulation from demonstrations
 
 [![Two reBot grippers holding a blue T-shirt and pulling its sides apart on a real table](https://raw.githubusercontent.com/physical-ai-robot-learning/egocentric-garment-manipulation/main/media/bimanual_spread_20261204_175332.gif)](https://github.com/physical-ai-robot-learning/egocentric-garment-manipulation/blob/main/media/bimanual_spread_20261204_175332.mp4)
 
